@@ -40,13 +40,21 @@ jobs:
           export/android/debug_keystore_pass = "android"
           EOT
 
+      - name: Diagnose
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME JAVA_HOME=$JAVA_HOME"
+          ls /usr/lib/android-sdk /usr/lib/android-sdk/platforms /usr/lib/android-sdk/build-tools 2>&1 || true
+          java -version 2>&1 || true
+          cat ~/.config/godot/editor_settings-4.tres
+          ls ~/.config/godot
+
       - name: Import project
         run: godot --headless --import || true
 
       - name: Export APK
         run: |
           mkdir -p build
-          godot --headless --export-debug "Android" build/microbus-beheira.apk
+          godot --headless --verbose --export-debug "Android" build/microbus-beheira.apk 2>&1 | cat -A | grep -v "^\$" | head -150
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
