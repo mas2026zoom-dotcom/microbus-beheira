@@ -1,8 +1,9 @@
 extends CanvasLayer
+class_name GameHUD
 # واجهة بالعرض. فوق شمال: خريطة + عداد + بنزين. فوق يمين: فلوس/مرحلة/نقاط/مستوى.
 
-var bus: VehicleBody3D
-var light: Node3D
+var bus: Microbus
+var lights: Array = []
 var speed_l := Label.new()
 var fuel_l := Label.new()
 var money_l := Label.new()
@@ -14,9 +15,9 @@ var light_l := Label.new()
 var mode_btn: Button
 var _hold_gas := false
 
-func setup(b: VehicleBody3D, l: Node3D) -> void:
+func setup(b: Microbus, ls: Array) -> void:
 	bus = b
-	light = l
+	lights = ls
 	_build()
 	GameState.changed.connect(_refresh)
 	_refresh()
@@ -133,6 +134,14 @@ func _process(_d: float) -> void:
 	speed_l.text = "%d كم/س" % int(bus.speed_kmh())
 	fuel_l.text = "بنزين: %d%%" % int(bus.fuel)
 	gear_l.text = "الترس: %d" % bus.current_gear()
-	if light != null:
-		var dist: float = bus.global_position.distance_to(light.global_position)
-		light_l.text = "إشارة %s | %d م | %d ث" % [light.state_name(), int(dist), ceili(light.time_left)]
+	var best: TrafficLight = null
+	var best_d := 150.0
+	for l in lights:
+		var d: float = bus.global_position.distance_to(l.global_position)
+		if d < best_d:
+			best_d = d
+			best = l
+	if best != null:
+		light_l.text = "إشارة %s | %d م | %d ث" % [best.state_name(), int(best_d), ceili(best.time_left)]
+	else:
+		light_l.text = ""
