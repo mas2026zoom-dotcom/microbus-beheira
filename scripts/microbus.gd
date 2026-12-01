@@ -1,4 +1,5 @@
 extends VehicleBody3D
+class_name Microbus
 # مكروباص: بنزين/فرامل/توجيه + تروس أوتو/مانيوال + بنزين
 
 signal collided(kind: String)
