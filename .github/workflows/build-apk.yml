@@ -8,6 +8,9 @@ on:
 env:
   GODOT_VERSION: "4.3"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -54,10 +57,17 @@ jobs:
       - name: Export APK
         run: |
           mkdir -p build
-          godot --headless --verbose --export-debug "Android" build/microbus-beheira.apk 2>&1 | cat -A | grep -v "^\$" | head -150
+          godot --headless --export-debug "Android" build/microbus-beheira.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: microbus-beheira-apk
           path: build/microbus-beheira.apk
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: microbus-apk
+          name: Microbus Beheira APK
+          files: build/microbus-beheira.apk
