@@ -58,6 +58,14 @@ jobs:
           cat ~/.config/godot/editor_settings-4.tres
           ls ~/.config/godot
 
+      - name: Fetch Beheira map data (OpenStreetMap)
+        run: |
+          command -v python3 >/dev/null || (apt-get update && apt-get install -y python3)
+          if [ ! -f data/beheira.mapdata ]; then
+            python3 tools/fetch_osm.py || echo 'map fetch failed; building with fallback scene'
+          fi
+          ls -la data || true
+
       - name: Import project
         run: godot --headless --import || true
 
