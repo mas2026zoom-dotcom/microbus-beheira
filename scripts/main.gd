@@ -47,7 +47,7 @@ func _ready() -> void:
 		lights = [tl]
 	# العربية
 	bus = Microbus.new()
-	bus.position = Vector3(0, 1.5, 0)
+	bus.position = Vector3(9, 1.5, 10)
 	add_child(bus)
 	bus.collided.connect(_on_collided)
 	var cam := Camera3D.new()
