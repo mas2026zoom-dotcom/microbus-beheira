@@ -43,6 +43,13 @@ jobs:
           export/android/debug_keystore_pass = "android"
           EOT
 
+      - name: Install Android SDK 34
+        run: |
+          SM=$(ls /usr/lib/android-sdk/cmdline-tools/*/bin/sdkmanager | head -1)
+          yes | $SM --sdk_root=/usr/lib/android-sdk --licenses > /dev/null || true
+          $SM --sdk_root=/usr/lib/android-sdk "platforms;android-34" "build-tools;34.0.0"
+          ls /usr/lib/android-sdk/platforms /usr/lib/android-sdk/build-tools
+
       - name: Diagnose
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME JAVA_HOME=$JAVA_HOME"
