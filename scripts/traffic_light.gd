@@ -1,4 +1,5 @@
 extends Node3D
+class_name TrafficLight
 # إشارة: أخضر 20 ثم أصفر 5 ثم أحمر 10
 
 enum State { GREEN, YELLOW, RED }
